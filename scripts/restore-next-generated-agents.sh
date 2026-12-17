@@ -10,7 +10,15 @@ This version has breaking changes \0342\0200\0224 APIs, conventions, and file st
 
 This block is written and re-added by `next dev` \0342\0200\0224 verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
-<!-- END:nextjs-agent-rules -->'
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project\0047s installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders\0047 instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->'
 
 project_root="$(CDPATH='' cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 readonly project_root
