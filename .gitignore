@@ -47,6 +47,7 @@ next-env.d.ts
 /playwright-report/
 /test-results/
 /.wrangler/
+/.cloudflare/
 /.sites-runtime/
 /.live-relay-dist/
 /outputs/
