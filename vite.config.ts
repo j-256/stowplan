@@ -39,40 +39,45 @@ export default defineConfig(async ({ command, mode }) => {
       cloudflare({
         viteEnvironment: { name: "rsc", childEnvironments: ["ssr"] },
         inspectorPort: false,
-        config: {
-          main: "./worker/index.ts",
-          d1_databases: d1
-            ? [
-                {
-                  binding: d1,
-                  database_name: "site-creator-d1",
-                  database_id: SITE_CREATOR_PLACEHOLDER_DATABASE_ID,
-                },
-              ]
-            : [],
-          r2_buckets: r2
-            ? [
-                {
-                  binding: r2,
-                  bucket_name: "site-creator-r2",
-                },
-              ]
-            : [],
-          ...(command === "serve"
-            ? {
-                vars: {
-                  AUTH_DEV_ENABLED:
-                    process.env.AUTH_DEV_ENABLED ??
-                    fileEnv.AUTH_DEV_ENABLED ??
-                    "true",
-                  AUTH_IDENTITY_DIGEST_KEY:
-                    process.env.AUTH_IDENTITY_DIGEST_KEY ??
-                    fileEnv.AUTH_IDENTITY_DIGEST_KEY ??
-                    DEFAULT_LOCAL_IDENTITY_DIGEST_KEY,
-                },
-              }
-            : {}),
-        },
+        // tsconfig uses the pinned Workers types for both Sites and OpenNext
+        types: { generate: false },
+        config: (config) => ({
+          ...config,
+          worker: {
+            ...config.worker,
+            entrypoint: "./worker/index.ts",
+            env: {
+              ...config.worker.env,
+              ...(d1
+                ? {
+                    [d1]: {
+                      type: "d1" as const,
+                      name: "site-creator-d1",
+                      id: SITE_CREATOR_PLACEHOLDER_DATABASE_ID,
+                    },
+                  }
+                : {}),
+              ...(r2
+                ? { [r2]: { type: "r2" as const, name: "site-creator-r2" } }
+                : {}),
+              ...(command === "serve"
+                ? {
+                    AUTH_DEV_ENABLED: {
+                      type: "text" as const,
+                      value: process.env.AUTH_DEV_ENABLED ?? fileEnv.AUTH_DEV_ENABLED ?? "true",
+                    },
+                    AUTH_IDENTITY_DIGEST_KEY: {
+                      type: "text" as const,
+                      value:
+                        process.env.AUTH_IDENTITY_DIGEST_KEY ??
+                        fileEnv.AUTH_IDENTITY_DIGEST_KEY ??
+                        DEFAULT_LOCAL_IDENTITY_DIGEST_KEY,
+                    },
+                  }
+                : {}),
+            },
+          },
+        }),
       }),
     ],
   };
