@@ -24,6 +24,18 @@ export function sites(): Plugin {
     configResolved(config) {
       root = config.root;
     },
+    buildApp: {
+      order: "post",
+      async handler() {
+        // Vinext needs both trees in dist before it assembles the standalone output
+        const worker = resolve(root, ".cloudflare/output/v1/workers/default");
+        for (const [source, target] of [["bundle", "server"], ["assets", "client"]] as const) {
+          await cp(resolve(worker, source), resolve(root, "dist", target), {
+            recursive: true,
+          });
+        }
+      },
+    },
     async closeBundle() {
       const outputDirectory = resolve(root, "dist", ".openai");
       const hostingConfig = resolve(root, ".openai", "hosting.json");
