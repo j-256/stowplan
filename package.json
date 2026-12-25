@@ -70,11 +70,11 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@cloudflare/vite-plugin": "2.0.3",
-    "@cloudflare/vitest-plugin": "1.11.3",
-    "@cloudflare/workers-types": "^5.20261207.1",
-    "@opennextjs/cloudflare": "1.21.0",
-    "@playwright/test": "^1.65.2",
+    "@cloudflare/vite-plugin": "2.2.2",
+    "@cloudflare/vitest-plugin": "1.13.2",
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "@opennextjs/cloudflare": "1.21.2",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/postcss": "4.3.5",
     "@types/node": "^26.6.12",
     "@types/qrcode": "^1.5.6",
@@ -87,16 +87,16 @@
     "eslint": "9.39.5",
     "eslint-config-next": "^16.5.1",
     "fake-indexeddb": "^6.2.9",
-    "fast-check": "^4.11.0",
+    "fast-check": "^5.0.1",
     "react-server-dom-webpack": "19.3.1",
     "tailwindcss": "4.3.5",
     "tsx": "^4.23.16",
     "typescript": "^6.0.3",
     "vinext": "1.4.9",
-    "vite": "8.4.4",
+    "vite": "8.4.5",
     "vitepress": "^1.6.4",
     "vitest": "^4.1.11",
-    "wrangler": "^4.171.1"
+    "wrangler": "^4.176.2"
   },
   "overrides": {
     "@esbuild-kit/core-utils": {
