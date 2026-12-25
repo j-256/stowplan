@@ -70,7 +70,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@cloudflare/vite-plugin": "2.2.2",
+    "@cloudflare/vite-plugin": "2.2.3",
     "@cloudflare/vitest-plugin": "1.13.2",
     "@cloudflare/workers-types": "^5.20261217.1",
     "@opennextjs/cloudflare": "1.21.2",
@@ -96,7 +96,7 @@
     "vite": "8.4.5",
     "vitepress": "^1.6.4",
     "vitest": "^4.1.11",
-    "wrangler": "^4.176.2"
+    "wrangler": "^4.177.0"
   },
   "overrides": {
     "@esbuild-kit/core-utils": {
