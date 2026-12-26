@@ -128,7 +128,9 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md). Changes must
 
 ## Project cover automation
 
-Run `npm run screenshots` to regenerate `docs/screenshots/cover.png` from the actual application with synthetic inputs. CI runs the capture during source verification and retains the image as an artifact. Successful default-branch verification publishes a changed cover with an image-only commit; pull requests render without publishing. Publication skips superseded source revisions so an older build cannot overwrite a newer cover.
+Run `npm run screenshots` to regenerate `docs/screenshots/cover.png` from the actual application with synthetic inputs. CI retains each capture as a review artifact. Successful default-branch verification publishes a changed cover with an image-only commit. Pull requests render without publishing. Publication skips superseded source revisions so an older build cannot overwrite a newer cover.
+
+On pushes, CI compares the full push with its previous tip and refreshes the cover only when the rendering inputs listed in the workflow change. If the previous tip is unavailable, CI renders conservatively. Use a manual run on `main` to refresh after a dependency change.
 
 ## Cover image density
 

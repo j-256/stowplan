@@ -81,18 +81,39 @@ jobs:
     name: Build project cover
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    outputs:
+      capture: ${{ steps.cover-inputs.outputs.capture }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
+          fetch-depth: 0
           persist-credentials: false
+      - name: Check project cover inputs
+        id: cover-inputs
+        env:
+          COVER_BASE: ${{ github.event.before }}
+        run: |
+          capture=true
+          if [ "$GITHUB_EVENT_NAME" = push ] &&
+               [ -n "$COVER_BASE" ] &&
+               git cat-file -e "$COVER_BASE^{commit}" 2>/dev/null &&
+               git diff --quiet "$COVER_BASE" HEAD -- app src public db migrations next.config.ts postcss.config.mjs scripts/screenshots.mjs scripts/playwright-node-server.mjs; then
+            capture=false
+          fi
+          echo "capture=$capture" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        if: steps.cover-inputs.outputs.capture == 'true'
         with:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+        if: steps.cover-inputs.outputs.capture == 'true'
       - run: npx playwright install --with-deps chromium
+        if: steps.cover-inputs.outputs.capture == 'true'
       - run: npm run screenshots
+        if: steps.cover-inputs.outputs.capture == 'true'
       - name: Retain generated project cover
+        if: steps.cover-inputs.outputs.capture == 'true'
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
           name: project-cover
@@ -102,7 +123,7 @@ jobs:
 
   publish-cover:
     name: Publish project cover
-    if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.cover.outputs.capture == 'true' }}
     needs: [verify, browser, cover]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
