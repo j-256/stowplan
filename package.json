@@ -80,7 +80,7 @@
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "6.3.1",
+    "@vitejs/plugin-react": "6.4.0",
     "@vitejs/plugin-rsc": "0.5.41",
     "@vitest/coverage-v8": "4.1.12",
     "drizzle-kit": "0.31.11",
